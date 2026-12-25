@@ -1,0 +1,74 @@
+version: "v0.4"
+project:
+  name: "The terminal velocity of a softening spring"
+  description: >-
+    Complete Lean proof of an asymptotic formula, with its first correction and
+    a uniform error bound, for the limiting velocity of
+    x'' + lam^2 exp(-2 phi(t)) x = 0 as lam tends to infinity, for a general
+    class of profiles phi, and of the aging spring x'' + exp(-eps t^p) x = 0
+    for every p > 0. The Bessel functions J0 and Y0 that the proof needs are
+    built from one Laplace integral.
+  authors:
+    - "Christian Rolando"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Christian Rolando"
+classification:
+  arxiv: ["math.CA", "math-ph"]
+  msc2020: ["34E20", "34E05", "34L40", "81U05"]
+sources:
+  - title: "The terminal velocity of a softening spring"
+    authors:
+      - "Christian Rolando"
+    id: "10.5281/zenodo.25631199"
+    type: "preprint"
+    location: "https://doi.org/10.5281/zenodo.25631199"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: "Version 1.0.0, 25 December 2026: Theorem 1 and the corollary on the aging spring."
+related_formalizations: []
+status:
+  scope: >-
+    Theorem 1 (general profiles) and the corollary on the generalized aging
+    spring. Not formalized: the corollary on critical couplings, the sharpness
+    of the rate, the remarks on power laws, and the numerical tables.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.37.1 and Mathlib v4.37.1"
+  notes: >-
+    The author chose the problem and directed the work. The Lean code was
+    written by Claude at his request. The article itself was produced with
+    Claude (Anthropic) and Codex (OpenAI), as stated there. No human referee
+    has checked the article or the correspondence of the statements.
+fidelity:
+  divergences: >-
+    Theorem 1 is stated with explicit constants C and lam0 instead of the O
+    notation, and also records that T and phi(T) tend to infinity. The proof
+    differs from the article: the bounded solution of the article is replaced
+    by an explicit approximate solution after time T. The functions J0 and Y0
+    are built from a Laplace integral and do not occur in the statements. The
+    statements concern every solution on [0, infinity); existence of
+    solutions, which is classical, is not proved.
+review:
+  status: "preprint, not peer reviewed"
+  notes: "Registry verification not yet recorded."
+alignment:
+  namespace: "AgingSpring"
+  statements:
+    - source: "Theorem 1"
+      lean: "AgingSpring.terminal_velocity"
+      module: "SofteningSpring.Final"
+      status: "proved"
+      note: "Hypotheses (H1) and (H2) are ProfileNearZero and ProfileAtInfinity."
+    - source: "Corollary (aging spring)"
+      lean: "AgingSpring.aging_spring"
+      module: "SofteningSpring.Final"
+      status: "proved"
+      note: "Every fixed p > 0, uniformly in the initial data. For the earlier proof of this formula by C. Leander, see the article."
+acknowledgements: "Lean and Mathlib."
