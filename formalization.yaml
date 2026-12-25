@@ -21,12 +21,15 @@ sources:
     authors:
       - "Christian Rolando"
     id: "10.5281/zenodo.25631199"
-    type: "preprint"
+    type: "paper"
     location: "https://doi.org/10.5281/zenodo.25631199"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     note: "Version 1.0.0, 25 December 2026: Theorem 1 and the corollary on the aging spring."
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/bolverk/aging-spring-renormalisation"
+    relationship: "independent"
+    note: "Lean files by A. Yalinewich on the aging spring: existence of the limiting velocity and related facts, not the asymptotic formula. No code is shared."
 status:
   scope: >-
     Theorem 1 (general profiles) and the corollary on the generalized aging
@@ -44,7 +47,7 @@ automation:
   notes: >-
     The author chose the problem and directed the work. The Lean code was
     written by Claude at his request. The article itself was produced with
-    Claude (Anthropic) and Codex (OpenAI), as stated there. No human referee
+    Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), as stated there. No human referee
     has checked the article or the correspondence of the statements.
 fidelity:
   divergences: >-
