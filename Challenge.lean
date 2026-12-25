@@ -67,8 +67,8 @@ def bracket (Φ κ a b : ℝ) : ℝ :=
 
 /-- **Theorem 1.** Terminal velocity for a general profile. For large `lam`, `T lam` is the largest
 root of `φ'(T) = lam e^(-φ(T))`, and every solution of `x'' + lam² e^(-2φ) x = 0`, `x(0) = a`,
-`x'(0) = lam b` has a limiting velocity, given by the formula with an error `O(δ(φ(T))²)` which is
-uniform in `a, b`. -/
+`x'(0) = lam b` has a limiting velocity, given by the formula with an error at most
+`C δ(φ(T))² (|a| + |b|)` times the scale `√(2 lam φ'(T)/π)`; `C` does not depend on `a, b`. -/
 theorem terminal_velocity {φ K δ : ℝ → ℝ} {σ t₀ D : ℝ}
     (h1 : ProfileNearZero φ σ) (h2 : ProfileAtInfinity φ K δ t₀ D) :
     IntegrableOn (fun t => Real.exp (-φ t)) (Ioi 0) ∧
@@ -87,7 +87,8 @@ theorem terminal_velocity {φ K δ : ℝ → ℝ} {σ t₀ D : ℝ}
 
 /-- **Corollary (aging spring).** For `x'' + e^(-ε t^p) x = 0`, `x(0) = a`, `x'(0) = b`, and `ε`
 small: `u ε` is the largest root of the displayed equation, `u ε → ∞`, and the limiting velocity is
-given with a relative error `O(u⁻²)`, uniformly in `a, b`. -/
+given with an error at most `C u⁻² (|a| + |b|)` times the scale `√(2/(π e^u))`; `C` does not depend
+on `a, b`. -/
 theorem aging_spring {p : ℝ} (hp : 0 < p) :
     ∃ u : ℝ → ℝ, Tendsto u (𝓝[>] 0) atTop ∧ ∃ C > 0, ∃ ε₀ > 0, ∀ ε, 0 < ε → ε ≤ ε₀ →
       IsGreatest {w | 0 < w ∧ w + (1 - 1 / p) * Real.log w
